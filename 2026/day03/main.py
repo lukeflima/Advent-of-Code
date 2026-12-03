@@ -46,7 +46,7 @@ def part2(trees: Trees, xs: CoordDict, ys: CoordDict) -> int:
         squares_count.clear()
 
         for xi, yi in trees:
-            if yi <= y: continue
+            if yi < y: continue
 
             diff = (xi - x, yi - y)
             square_index = diff if diff[0] >= 0 else (diff[1], -diff[0])
@@ -58,7 +58,6 @@ def part2(trees: Trees, xs: CoordDict, ys: CoordDict) -> int:
                 if diag_point in trees:
                     squares += 1
     
-    squares += part1(trees, xs, ys) 
     return squares
 
 def main():
